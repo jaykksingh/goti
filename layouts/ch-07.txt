@@ -1,0 +1,13 @@
+# Goti challenge. Format: docs/FORMAT.md. Coordinates in mm from the board centre; x right, y down.
+# Solvability is not checked yet: that needs the physics engine and its shot solver.
+id = ch-07
+title = Clear the board
+title_hi = बोर्ड साफ़ करो
+level = 7
+goal = all
+shots = 4
+
+white -150 -300
+black 200 -200
+white 300 100
+queen -50 50

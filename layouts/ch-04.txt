@@ -1,0 +1,12 @@
+# Goti challenge. Format: docs/FORMAT.md. Coordinates in mm from the board centre; x right, y down.
+# Solvability is not checked yet: that needs the physics engine and its shot solver.
+id = ch-04
+title = Queen behind the wall
+title_hi = दीवार के पीछे रानी
+level = 4
+goal = queen
+shots = 1
+
+queen -300 -150
+black -260 -120
+white -230 -180

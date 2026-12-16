@@ -1,0 +1,11 @@
+# Goti challenge. Format: docs/FORMAT.md. Coordinates in mm from the board centre; x right, y down.
+# Solvability is not checked yet: that needs the physics engine and its shot solver.
+id = ch-06
+title = Cover the queen
+title_hi = रानी को ढको
+level = 6
+goal = queen
+shots = 2
+
+queen 250 -250
+white 200 -100

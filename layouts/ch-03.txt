@@ -1,0 +1,11 @@
+# Goti challenge. Format: docs/FORMAT.md. Coordinates in mm from the board centre; x right, y down.
+# Solvability is not checked yet: that needs the physics engine and its shot solver.
+id = ch-03
+title = Two corners
+title_hi = दो कोने
+level = 3
+goal = all
+shots = 2
+
+white -280 -280
+black 280 -280

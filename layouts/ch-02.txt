@@ -1,0 +1,10 @@
+# Goti challenge. Format: docs/FORMAT.md. Coordinates in mm from the board centre; x right, y down.
+# Solvability is not checked yet: that needs the physics engine and its shot solver.
+id = ch-02
+title = Down the middle
+title_hi = बीच से सीधा
+level = 2
+goal = any
+shots = 1
+
+white 0 -200

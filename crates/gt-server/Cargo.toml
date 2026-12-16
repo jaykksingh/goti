@@ -1,0 +1,16 @@
+[package]
+name = "gt-server"
+description = "Local HTTP server for the Goti browser game"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "goti"
+path = "src/main.rs"
+
+[dependencies]
+gt-model = { path = "../gt-model" }

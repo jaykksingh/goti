@@ -1,0 +1,14 @@
+# Goti challenge. Format: docs/FORMAT.md. Coordinates in mm from the board centre; x right, y down.
+# Solvability is not checked yet: that needs the physics engine and its shot solver.
+id = ch-05
+title = Little flower
+title_hi = छोटा फूल
+level = 5
+goal = any
+shots = 1
+
+queen 0 0
+white 31.8 0
+black -31.8 0
+white 0 -31.8
+black 0 31.8
