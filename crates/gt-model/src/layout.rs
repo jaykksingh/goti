@@ -181,10 +181,16 @@ pub fn start_layout() -> Layout {
         x: 0.0,
         y: 0.0,
     }];
-    let at = |dist: f64, deg: f64| {
-        let a = deg.to_radians();
-        // Start at the top (towards the second player) and go clockwise.
-        (dist * a.sin(), -dist * a.cos())
+    // Angles are whole steps of 30 degrees, starting at the top (towards the
+    // second player) and going clockwise. Sines and cosines come from a table,
+    // so the positions are mirror-symmetric to the bit: the piece at angle -a
+    // has exactly the negated x of the piece at a. (The colours are not
+    // mirrored, but every coin has the same size and mass.)
+    let at = |dist: f64, steps: usize| {
+        let h = 3f64.sqrt() / 2.0;
+        let sin = [0.0, 0.5, h, 1.0, h, 0.5, 0.0, -0.5, -h, -1.0, -h, -0.5];
+        let cos = [1.0, h, 0.5, 0.0, -0.5, -h, -1.0, -h, -0.5, 0.0, 0.5, h];
+        (dist * sin[steps % 12], -dist * cos[steps % 12])
     };
     let colour = |k: usize| {
         if k % 2 == 0 {
@@ -194,7 +200,7 @@ pub fn start_layout() -> Layout {
         }
     };
     for k in 0..6 {
-        let (x, y) = at(d, 60.0 * k as f64);
+        let (x, y) = at(d, 2 * k);
         pieces.push(Piece {
             kind: colour(k),
             x,
@@ -202,13 +208,13 @@ pub fn start_layout() -> Layout {
         });
     }
     for k in 0..6 {
-        let (x, y) = at(2.0 * d, 60.0 * k as f64);
+        let (x, y) = at(2.0 * d, 2 * k);
         pieces.push(Piece {
             kind: colour(k),
             x,
             y,
         });
-        let (x, y) = at(3f64.sqrt() * d, 60.0 * k as f64 + 30.0);
+        let (x, y) = at(3f64.sqrt() * d, 2 * k + 1);
         pieces.push(Piece {
             kind: colour(k + 1),
             x,
@@ -417,13 +423,10 @@ white 100 -200   # a comment
     }
 
     #[test]
-    fn start_layout_is_mirror_symmetric_in_shape() {
+    fn start_layout_is_mirror_symmetric_to_the_bit() {
         let l = start_layout();
         for p in &l.pieces {
-            let mirrored = l
-                .pieces
-                .iter()
-                .any(|q| (q.x + p.x).abs() < 1e-9 && (q.y - p.y).abs() < 1e-9);
+            let mirrored = l.pieces.iter().any(|q| q.x == -p.x && q.y == p.y);
             assert!(mirrored, "({}, {}) has no mirror", p.x, p.y);
         }
     }
